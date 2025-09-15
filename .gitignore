@@ -1,0 +1,109 @@
+# ========================
+# RAG Framework .gitignore
+# ========================
+
+# Environment Variables (CRITICAL - Never commit API keys)
+.env
+*.env
+!.env.template
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.virtualenv
+
+# Docker
+*.log
+logs/
+.docker/
+docker-compose.override.yml
+.dockerignore
+
+# IDE and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Documentation
+docs/_build/
+.sphinx/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+data/
+chroma_db/
+
+# Temporary Files
+*.tmp
+*.temp
+workspace/temp/
+*.bak
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Development Artifacts
+build.log
+debug.log
+error.log
+
+# Container Volumes
+volumes/
+
+# Backup Files
+backup/
+*.backup
+
+# LLM Generated Content (keep context docs)
+!llm-context/

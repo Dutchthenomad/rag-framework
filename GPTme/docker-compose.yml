@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  gptme:
+    build: .
+    container_name: rag_gptme
+    volumes:
+      # Mount workspace for persistent file operations
+      - ./workspace:/workspace
+      # Mount config for persistence
+      - ./config:/root/.config/gptme
+      # Mount logs for debugging
+      - ./logs:/root/.local/share/gptme/logs
+      # Share logs with Mem0 for memory extraction
+      - rag_shared_logs:/shared/logs
+    environment:
+      # OpenRouter API key
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - GPTME_CHECK=true
+      - GPTME_COSTS=true
+      - GPTME_WORKSPACE=/workspace
+      - LANGGRAPH_BASE_URL=http://rag_langgraph:8080
+      - MEM0_BASE_URL=http://rag_mem0:8000
+    stdin_open: true
+    tty: true
+    # Serve the HTTP API
+    command: ["python", "-m", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8090"]
+    ports:
+      - "8090:8090"
+    networks:
+      - rag_network
+    depends_on:
+      - mem0
+
+  mem0:
+    build: ../mem0
+    container_name: rag_mem0
+    volumes:
+      # Persistent memory storage
+      - mem0_data:/app/data
+      # Shared logs for memory extraction
+      - rag_shared_logs:/shared/logs
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENAI_API_KEY=${OPENROUTER_API_KEY}
+      # Route OpenAI-compatible calls through OpenRouter
+      - OPENAI_BASE_URL=https://openrouter.ai/api/v1
+      - OPENAI_API_BASE=https://openrouter.ai/api/v1
+      # Point mem0's Ollama embedder to host Ollama
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - MEM0_DATA_DIR=/app/data
+      - MEM0_CONFIG_DIR=/app/config
+    ports:
+      - "8000:8000"
+    networks:
+      - rag_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  langgraph:
+    build: ../langgraph
+    container_name: rag_langgraph
+    volumes:
+      # Persistent workflow state
+      - langgraph_state:/app/state
+      # Configuration storage
+      - langgraph_config:/app/config
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OPENAI_API_KEY=${OPENROUTER_API_KEY}
+      # Route OpenAI-compatible calls through OpenRouter
+      - OPENAI_BASE_URL=https://openrouter.ai/api/v1
+      - OPENAI_API_BASE=https://openrouter.ai/api/v1
+      - LANGGRAPH_STATE_DIR=/app/state
+      - LANGGRAPH_CONFIG_DIR=/app/config
+    ports:
+      - "8080:8080"
+    networks:
+      - rag_network
+    depends_on:
+      - mem0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  rag_network:
+    driver: bridge
+
+volumes:
+  mem0_data:
+  rag_shared_logs:
+  langgraph_state:
+  langgraph_config:

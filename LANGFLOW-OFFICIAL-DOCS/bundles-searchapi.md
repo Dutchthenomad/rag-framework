@@ -1,0 +1,37 @@
+# SearchApi | Langflow Documentation
+
+[Bundles](/components-bundle-components) contain custom components that support specific third-party integrations with Langflow.
+
+This page describes the components that are available in the **SearchApi** bundle.
+
+For more information, see the [SearchApi documentation](https://www.searchapi.io/docs/google).
+
+## SearchApi web search​
+
+This component calls the SearchApi API to run Google, Bing, and DuckDuckGo web searches.
+
+It returns a list of search results as a [](/data-types#dataframe).
+
+### SearchApi web search parameters​
+
+Some parameters are hidden by default in the visual editor. You can modify all parameters through the **Controls** in the [component's header menu](/concepts-components#component-menus).
+
+Name| Type| Description  
+---|---|---  
+engine| String| Input parameter. The search engine to use. Default: .  
+api_key| SecretString| Input parameter. The API key for authenticating with SearchApi.  
+input_value| String| Input parameter. The search query or input for the API call.  
+max_results| Integer| Input parameter. The maximum number of search results to return. Default: .  
+max_snippet_length| Integer| Input parameter. The maximum length of the snippet to return. Default: .  
+search_params| Dict| Input parameter. Additional key-value pairs to customize the request.  
+  
+## See also​
+
+  * [**Web Search** component](/components-data#web-search)
+  * [**Google** bundle](/bundles-google)
+  * [**Bing** bundle](/bundles-bing)
+  * [**DuckDuckGo** bundle](/bundles-duckduckgo)
+
+  * SearchApi web search
+    * SearchApi web search parameters
+  * See also

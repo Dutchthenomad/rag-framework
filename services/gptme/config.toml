@@ -1,0 +1,16 @@
+[prompt]
+about_user = "I am a developer building a containerized RAG framework."
+response_preference = "Provide detailed technical responses with security considerations."
+
+[env]
+# Model configuration - using OpenRouter
+MODEL = "openai/gpt-3.5-turbo"
+OPENROUTER_API_KEY = ""
+
+# Tool configuration for security
+TOOL_ALLOWLIST = "save,append,patch,ipython,shell,browser"
+TOOL_FORMAT = "markdown"
+
+# Development settings
+GPTME_CHECK = "true"
+GPTME_COSTS = "true"

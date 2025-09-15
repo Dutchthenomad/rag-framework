@@ -1,0 +1,20 @@
+# Core
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-openai>=0.1.7
+
+# Local vector store for RAG
+chromadb>=0.5.0
+
+# Jupyter + tooling
+ipykernel>=6.29.0
+jupyterlab>=4.2.0
+
+# Utilities
+python-dotenv>=1.0.1
+pydantic>=2.6.0
+tqdm>=4.66.0
+
+# Optional (uncomment if needed)
+# sentence-transformers>=3.0.0
+# faiss-cpu>=1.8.0
