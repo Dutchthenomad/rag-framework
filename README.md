@@ -25,6 +25,44 @@ Production-ready containerized RAG (Retrieval-Augmented Generation) framework co
 - **🧠 Mem0** - Persistent memory layer with vector storage and contextual retrieval
 - **🐳 Docker** - Containerized deployment with service mesh networking
 
+## Current Status
+
+Workflow Overview
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   LangGraph     │    │      Mem0        │    │     GPTme       │
+│  Orchestrator   │◄──►│   Memory Layer   │◄──►│  Tool Executor  │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+         │                       │                       │
+         ▼                       ▼                       ▼
+┌─────────────────┐    ┌──────────────────┐    ┌─────────────────┐
+│   Workflow      │    │   Context &      │    │   Git Commands  │
+│   Planning      │    │   History        │    │   File Analysis │
+└─────────────────┘    └──────────────────┘    └─────────────────┘
+**Component Responsibilities**
+LangGraph (Orchestration Layer)
+Role: Workflow coordination and decision making
+
+**Project Analysis:** Scan codebase for changes and determine commit scope
+Quality Gates: Verify changes meet standards before committing
+Approval Workflows: Human-in-the-loop for sensitive operations
+Error Recovery: Handle git conflicts and operational failures
+
+**Mem0 (Memory Layer)**
+Role: Historical context and pattern recognition
+
+**Change Patterns:** Remember successful commit strategies and messaging patterns
+Project Knowledge: Maintain understanding of project structure and goals
+Decision History: Track what worked and what didn't for continuous improvement
+Context Preservation: Maintain development narrative across sessions
+
+**GPTme (Execution Layer)**
+Role: File system operations and git command execution
+
+File Analysis: Read, analyze, and categorize code changes
+Git Operations: Execute commits, pushes, branching with safety checks
+Documentation Generation: Create and update README, changelogs, documentation
+Safety Verification: Validate operations before execution
+
 ## 🚀 Quick Start
 
 ### Prerequisites
